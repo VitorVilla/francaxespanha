@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Espanha vs França - O Massacre</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&family=Montserrat:ital,wght@0,700;0,900;1,900&family=Orbitron:wght@500;700;900&display=swap" rel="stylesheet">
+    <!-- FontAwesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Background Grid Effects -->
+    <div class="grid-overlay"></div>
+
+    <!-- Main Container -->
+    <main class="main-container">
+        <!-- SPAIN SIDE (Left) -->
+        <section class="team-side spain-side" id="spain-panel">
+            <div class="team-bg-glow"></div>
+            <div class="player-wrapper">
+                <img src="assets/yamal.jpg" alt="Lamine Yamal" class="player-image">
+                <div class="player-overlay"></div>
+            </div>
+            <div class="team-info left-info">
+                <span class="country-badge esp-badge"><i class="fa-solid fa-trophy"></i> ESPANHA</span>
+                <h2 class="player-name">Lamine <span class="highlight-gold">Yamal</span></h2>
+                <p class="player-bio">A joia espanhola pronta para rabiscar a zaga francesa.</p>
+                <div class="player-stats">
+                    <div class="stat-box">
+                        <span class="stat-val">19</span>
+                        <span class="stat-lbl">Velocidade (km/h)</span>
+                    </div>
+                    <div class="stat-box">
+                        <span class="stat-val">99</span>
+                        <span class="stat-lbl">Ousadia</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- FRANCE SIDE (Right) -->
+        <section class="team-side france-side" id="france-panel">
+            <div class="team-bg-glow"></div>
+            <div class="player-wrapper">
+                <img src="assets/mbappe.jpg" alt="Kylian Mbappé" class="player-image">
+                <div class="player-overlay"></div>
+            </div>
+            <div class="team-info right-info">
+                <span class="country-badge fra-badge">FRANÇA <i class="fa-solid fa-shield-halved"></i></span>
+                <h2 class="player-name">Kylian <span class="highlight-blue">Mbappé</span></h2>
+                <p class="player-bio">O velocista francês tentando fugir do destino inevitável.</p>
+                <div class="player-stats">
+                    <div class="stat-box">
+                        <span class="stat-val">05</span>
+                        <span class="stat-lbl">Paciência</span>
+                    </div>
+                    <div class="stat-box">
+                        <span class="stat-val">100%</span>
+                        <span class="stat-lbl">Preocupação</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CENTER PANEL (Glassmorphic Interface) -->
+        <div class="center-panel-wrapper">
+            <!-- Navigation/Toggle Mode -->
+            <div class="mode-selector">
+                <button class="mode-btn active" id="btn-countdown" onclick="switchMode('countdown')">
+                    <i class="fa-regular fa-clock"></i> Contagem Regressiva
+                </button>
+                <button class="mode-btn" id="btn-simulator" onclick="switchMode('simulator')">
+                    <i class="fa-solid fa-gamepad"></i> Simulador de Massacre
+                </button>
+            </div>
+
+            <!-- Central Glass Card -->
+            <div class="glass-card">
+                <!-- Header / Subtitle Info -->
+                <div class="card-header">
+                    <span class="match-indicator" id="match-indicator-lbl">
+                        <span class="live-dot"></span> FRANÇA X INGLATERRA
+                    </span>
+                </div>
+
+                <!-- DYNAMIC MAIN TITLE -->
+                <h1 class="main-title" id="dynamic-title">
+                    FALTAM <span class="minutes-glow" id="minutes-count">--</span> MINUTOS PARA A ESPANHA DAR UM CACETE NA FRANÇA!
+                </h1>
+
+                <!-- COUNTDOWN DISPLAY -->
+                <div class="display-section" id="countdown-display-section">
+                    <div class="timer-container">
+                        <!-- Days -->
+                        <div class="timer-segment">
+                            <div class="time-num-card">
+                                <span id="days">00</span>
+                            </div>
+                            <span class="time-label">Dias</span>
+                        </div>
+                        <div class="timer-colon">:</div>
+                        <!-- Hours -->
+                        <div class="timer-segment">
+                            <div class="time-num-card">
+                                <span id="hours">00</span>
+                            </div>
+                            <span class="time-label">Horas</span>
+                        </div>
+                        <div class="timer-colon">:</div>
+                        <!-- Minutes -->
+                        <div class="timer-segment">
+                            <div class="time-num-card">
+                                <span id="minutes">00</span>
+                            </div>
+                            <span class="time-label">Minutos</span>
+                        </div>
+                        <div class="timer-colon">:</div>
+                        <!-- Seconds -->
+                        <div class="timer-segment">
+                            <div class="time-num-card">
+                                <span id="seconds">00</span>
+                            </div>
+                            <span class="time-label">Segundos</span>
+                        </div>
+                    </div>
+                    <p class="timer-subtext">Tempo estimado até o apito inicial de França x Inglaterra.</p>
+                </div>
+
+                <!-- SIMULATOR DISPLAY (Hidden by Default) -->
+                <div class="display-section hidden" id="simulator-display-section">
+                    <!-- Live Scoreboard -->
+                    <div class="scoreboard">
+                        <div class="score-team">
+                            <span class="score-flag esp-flag">ESP</span>
+                            <span class="score-num" id="score-esp">0</span>
+                        </div>
+                        <div class="score-divider">
+                            <span class="score-time" id="sim-time">00:00</span>
+                            <span class="score-half" id="sim-half">1ºT</span>
+                        </div>
+                        <div class="score-team">
+                            <span class="score-num" id="score-fra">0</span>
+                            <span class="score-flag fra-flag">FRA</span>
+                        </div>
+                    </div>
+
+                    <!-- Live Commentary -->
+                    <div class="commentary-panel">
+                        <div class="commentary-header">
+                            <span><i class="fa-solid fa-microphone-lines"></i> Transmissão ao Vivo</span>
+                            <span id="simulator-status" class="status-badge status-idle">Aguardando</span>
+                        </div>
+                        <div class="commentary-log" id="commentary-log">
+                            <div class="commentary-entry system-msg">
+                                Clique em "INICIAR MASSACRE" para começar o jogo!
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Simulator Controls -->
+                    <div class="simulator-controls">
+                        <button class="sim-action-btn primary-btn" id="btn-sim-start" onclick="toggleSimulator()">
+                            <i class="fa-solid fa-play"></i> Iniciar Massacre
+                        </button>
+                        <button class="sim-action-btn secondary-btn" id="btn-sim-speed" onclick="toggleSpeed()" disabled>
+                            <i class="fa-solid fa-gauge-high"></i> Velocidade: 1x
+                        </button>
+                        <button class="sim-action-btn danger-btn" id="btn-sim-reset" onclick="resetSimulator()">
+                            <i class="fa-solid fa-rotate-left"></i> Resetar
+                        </button>
+                    </div>
+
+                    <!-- Fun Interaction Buttons -->
+                    <div class="fun-buttons-grid">
+                        <button class="fun-btn" onclick="triggerYamalDribble()">
+                            ⚡ Rabiscada do Yamal
+                        </button>
+                        <button class="fun-btn" onclick="triggerMbappeCry()">
+                            😢 Choro do Mbappé
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Footer Card Controls -->
+                <div class="card-footer">
+                    <div class="footer-control-group">
+                        <button class="icon-control-btn" id="btn-sound-toggle" onclick="toggleAmbientSound()" title="Som do Estádio">
+                            <i class="fa-solid fa-volume-xmark"></i>
+                        </button>
+                        <button class="icon-control-btn" onclick="openSettingsModal()" title="Configurar Data">
+                            <i class="fa-solid fa-gear"></i>
+                        </button>
+                    </div>
+                    <div class="footer-status" id="footer-status-txt">
+                        Espanha x França: O Confronto Inevitável
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- SETTINGS MODAL -->
+    <div class="modal-overlay" id="settings-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3><i class="fa-solid fa-sliders"></i> Ajustar Temporizador</h3>
+                <button class="modal-close" onclick="closeSettingsModal()">&times;</button>
+            </div>
+            <div class="modal-body">
+                <p>Configure a data e o horário do início da partida de França x Inglaterra para recalcular os minutos restantes:</p>
+                <div class="form-group">
+                    <label for="input-target-date">Data e Hora do Jogo:</label>
+                    <input type="datetime-local" id="input-target-date" class="modal-input">
+                </div>
+                <div class="form-buttons">
+                    <button class="modal-btn cancel-btn" onclick="closeSettingsModal()">Cancelar</button>
+                    <button class="modal-btn save-btn" onclick="saveSettings()">Salvar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Background music / ambient roar syntheziser placeholder -->
+    <div class="audio-feedback-wrapper">
+        <span class="audio-pulse" id="audio-visualizer-pulse"></span>
+    </div>
+
+    <!-- Script -->
+    <script src="script.js"></script>
+</body>
+</html>
